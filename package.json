@@ -1,0 +1,9 @@
+{
+  "name": "thesis-format-checker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"console.log('Static site ready for Vercel')\""
+  },
+  "devDependencies": {}
+}

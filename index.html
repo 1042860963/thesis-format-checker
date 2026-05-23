@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>毕业论文材料格式检测与校对</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="topbar" aria-label="工具栏">
+      <div>
+        <h1>毕业论文材料格式检测与校对</h1>
+        <p>依据任务书、开题报告、论文正文模板及批注要求，定位格式问题并展示规范样式。</p>
+      </div>
+      <div class="status-pill" id="engineStatus">本地解析 · 不上传文件</div>
+    </section>
+
+    <section class="workspace">
+      <aside class="control-panel">
+        <div class="upload-box" id="dropZone">
+          <input id="fileInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+          <div class="upload-icon">DOCX</div>
+          <h2>上传待检测文件</h2>
+          <p>支持任务书、开题报告、论文正文 .docx 文件。也可以直接拖入这里。</p>
+          <button type="button" class="primary-btn" id="pickFile">选择 Word 文件</button>
+        </div>
+
+        <label class="field-label" for="docType">材料类型</label>
+        <select id="docType">
+          <option value="auto">自动识别</option>
+          <option value="task">任务书</option>
+          <option value="proposal">开题报告</option>
+          <option value="thesis">论文正文</option>
+        </select>
+
+        <div class="sample-loader">
+          <h2>模板规则</h2>
+          <p>已内置“任务书、开题报告、正文”三个标准模板的格式要求。直接上传学生 .docx 文件即可检测，不需要再读取同目录模板。</p>
+        </div>
+
+        <div class="score-card">
+          <span>检测得分</span>
+          <strong id="scoreValue">--</strong>
+          <small id="scoreHelp">上传文件后生成</small>
+        </div>
+
+        <div class="template-rules">
+          <h2>重点检测内容</h2>
+          <ul id="ruleSummary"></ul>
+        </div>
+      </aside>
+
+      <section class="result-panel">
+        <div class="tabs" role="tablist" aria-label="结果视图">
+          <button class="tab active" data-tab="issues" type="button">问题清单</button>
+          <button class="tab" data-tab="preview" type="button">原文定位</button>
+          <button class="tab" data-tab="standard" type="button">规范样式</button>
+        </div>
+
+        <section class="tab-panel active" id="issuesPanel">
+          <div class="empty-state" id="emptyState">
+            <h2>等待上传</h2>
+            <p>上传 Word 文件后，这里会列出具体错误、当前位置、模板要求和修改建议。</p>
+          </div>
+          <div class="summary-grid hidden" id="summaryGrid">
+            <div><span>文件名</span><strong id="fileName">--</strong></div>
+            <div><span>识别类型</span><strong id="detectedType">--</strong></div>
+            <div><span>段落数</span><strong id="paragraphCount">--</strong></div>
+            <div><span>问题数</span><strong id="issueCount">--</strong></div>
+          </div>
+          <div id="issueList" class="issue-list"></div>
+        </section>
+
+        <section class="tab-panel" id="previewPanel">
+          <div class="preview-toolbar">
+            <span>红色标记为检测到的问题段落，黄色标记为需要人工复核的格式项。</span>
+            <button type="button" id="downloadReport">导出校对报告</button>
+          </div>
+          <article class="document-preview" id="documentPreview"></article>
+        </section>
+
+        <section class="tab-panel" id="standardPanel">
+          <div class="standard-layout">
+            <div>
+              <h2>推荐规范样式</h2>
+              <p id="standardIntro">选择或上传文件后展示对应材料的规范排版示例。</p>
+              <div id="standardSamples" class="standard-samples"></div>
+            </div>
+            <div class="rule-card">
+              <h2>模板批注规则库</h2>
+              <div id="commentRules" class="comment-rules"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
